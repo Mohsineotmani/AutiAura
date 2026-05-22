@@ -2,7 +2,8 @@ import React, { createContext, useContext, useEffect, useState } from 'react'
 import { supabase } from '../lib/supabase'
 
 const AuthContext = createContext({})
-
+// createContext	Creates a global storage
+// useContext	Reads data from that storage (createContext )
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null)
   const [session, setSession] = useState(null)
@@ -10,6 +11,7 @@ export const AuthProvider = ({ children }) => {
 
   useEffect(() => {
     // Check active sessions and sets the user
+    //Check if a user is already logged in when the app starts.
     const setData = async () => {
       const { data: { session }, error } = await supabase.auth.getSession()
       if (error) console.error('Error getting session:', error)
@@ -18,6 +20,7 @@ export const AuthProvider = ({ children }) => {
       setLoading(false)
     }
 
+    //Listen for authentication changes automatically.
     const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
       setSession(session)
       setUser(session?.user ?? null)
